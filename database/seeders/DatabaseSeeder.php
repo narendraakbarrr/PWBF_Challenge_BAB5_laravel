@@ -15,11 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Panggil RolePermissionSeeder untuk setup roles dan permissions
+        $this->call(RolePermissionSeeder::class);
 
-        User::factory()->create([
+        // Buat test user dan assign role admin
+        $testUser = User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        $testUser->assignRole('admin');
     }
 }

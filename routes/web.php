@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\RoleController;
 use Illuminate\Support\Facades\Route;
 
 // =============================================
@@ -39,6 +40,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Delete data user
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    // ========================
+    // Role Management Routes
+    // ========================
+    Route::resource('roles', RoleController::class);
 });
 
 
